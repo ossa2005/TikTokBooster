@@ -16,11 +16,13 @@ orientation = portrait
 fullscreen = 0
 
 android.api = 34
-android.minapi = 23
+android.minapi = 26
 android.ndk = 25b
-android.build_tools_version = 35.0.0
+android.ndk_api = 26
 android.archs = arm64-v8a
 android.accept_sdk_license = True
+
+p4a.branch = develop
 
 [buildozer]
 
