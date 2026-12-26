@@ -26,7 +26,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install system dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -41,18 +41,18 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "buildozer==1.5.0" "cython==0.29.36"
 
-      - name: Verify Ant
-        run: ant -version
-
-      - name: Check NDK Clang libraries
+      - name: Verify tools
         run: |
-          echo "Buildozer NDK:"
-          find "$ANDROIDNDK/toolchains/llvm/prebuilt" -path "*/lib/clang/*/lib/linux" -type d || true
-          echo "Runner NDK:"
-          find "$ANDROID_NDK/toolchains/llvm/prebuilt" -path "*/lib/clang/*/lib/linux" -type d || true
+          ant -version
+          java -version
+          python --version
 
       - name: Build APK
+        shell: bash
         run: |
+          unset ANDROID_NDK
+          unset ANDROID_NDK_HOME
+          unset ANDROID_NDK_ROOT
           buildozer -v android debug
 
       - name: Upload APK
