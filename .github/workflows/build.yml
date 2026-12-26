@@ -35,24 +35,10 @@ jobs:
             zlib1g-dev libncurses5-dev libncursesw5-dev \
             cmake libffi-dev libssl-dev
 
-      - name: Install Buildozer
+      - name: Install stable Buildozer
         run: |
           python -m pip install --upgrade pip
-          python -m pip install buildozer cython==0.29.36
-
-      - name: Fix Buildozer build tools version
-        run: |
-          BUILD_DIR=$(python -c "import os, buildozer; print(os.path.dirname(buildozer.__file__))")
-          echo "Buildozer directory: $BUILD_DIR"
-          grep -RIl '38.0.0rc2' "$BUILD_DIR" > /tmp/files_to_fix || true
-          if [ ! -s /tmp/files_to_fix ]; then
-            echo "Target version not found in Buildozer source."
-            exit 1
-          fi
-          while IFS= read -r file; do
-            sed -i 's/38.0.0rc2/35.0.0/g' "$file"
-          done < /tmp/files_to_fix
-          grep -R '38.0.0rc2' "$BUILD_DIR" && exit 1 || true
+          python -m pip install "buildozer==1.5.0" "cython==0.29.36"
 
       - name: Build APK
         run: |
