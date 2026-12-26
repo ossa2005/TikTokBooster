@@ -44,6 +44,13 @@ jobs:
       - name: Verify Ant
         run: ant -version
 
+      - name: Check NDK Clang libraries
+        run: |
+          echo "Buildozer NDK:"
+          find "$ANDROIDNDK/toolchains/llvm/prebuilt" -path "*/lib/clang/*/lib/linux" -type d || true
+          echo "Runner NDK:"
+          find "$ANDROID_NDK/toolchains/llvm/prebuilt" -path "*/lib/clang/*/lib/linux" -type d || true
+
       - name: Build APK
         run: |
           buildozer -v android debug
